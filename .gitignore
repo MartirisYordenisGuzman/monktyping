@@ -1,0 +1,7 @@
+.DS_Store
+# App compilada (se genera con ./build-macos.sh)
+*.app
+.build/
+.build_icon/
+.swiftpm/
+node_modules/

@@ -1,0 +1,13 @@
+{
+  "appId": "com.monktyping.app",
+  "appName": "Monktyping",
+  "webDir": "web",
+  "bundledWebRuntime": false,
+  "ios": {
+    "contentInset": "always",
+    "backgroundColor": "#323437"
+  },
+  "android": {
+    "backgroundColor": "#323437"
+  }
+}

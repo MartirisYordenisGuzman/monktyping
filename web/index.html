@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Monktyping</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="smooth-scroll highlight-letter">
+  <!-- Native macOS seamless titlebar drag region -->
+  <div class="native-drag-bar"></div>
+
+  <!-- Optional Top Progress Bar -->
+  <div id="top-progress-bar">
+    <div id="top-progress-fill"></div>
+  </div>
+
+  <!-- Hidden Input to capture IME / keyboard cleanly -->
+  <input id="typing-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Typing input" />
+
+  <div id="app">
+    <!-- ==================== HEADER ==================== -->
+    <header id="header">
+      <div class="header-left">
+        <button id="logo-btn" class="logo" title="Monktyping — Start new test">
+          <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="8" width="34" height="24" rx="5" stroke="currentColor" stroke-width="2.5" />
+            <rect x="8" y="13.5" width="4" height="4" rx="1" fill="currentColor" />
+            <rect x="14.5" y="13.5" width="4" height="4" rx="1" fill="currentColor" />
+            <rect x="21" y="13.5" width="4" height="4" rx="1" fill="currentColor" />
+            <rect x="27.5" y="13.5" width="4" height="4" rx="1" fill="currentColor" />
+            <rect x="8" y="20" width="4" height="4" rx="1" fill="currentColor" />
+            <rect x="14.5" y="20" width="11" height="4" rx="1" fill="currentColor" />
+            <rect x="27.5" y="20" width="4" height="4" rx="1" fill="currentColor" />
+            <rect x="11" y="26.5" width="18" height="2.4" rx="1.2" fill="currentColor" opacity="0.85" />
+          </svg>
+          <span class="logo-text">
+            <span class="logo-top">monk see</span>
+            <span class="logo-title">monktyping</span>
+          </span>
+        </button>
+
+        <nav class="nav-group" aria-label="Main navigation">
+          <button class="icon-btn active" data-nav="test" title="Start Test">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10" />
+            </svg>
+          </button>
+          <button class="icon-btn" data-nav="leaderboard" title="Local Leaderboards">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 18h20l-2-11-5 4-3-6-3 6-5-4-2 11z" />
+              <path d="M4 21h16" />
+            </svg>
+          </button>
+          <button class="icon-btn" data-nav="about" title="About">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 16v-4" />
+              <path d="M12 8h.01" />
+            </svg>
+          </button>
+          <button class="icon-btn" data-nav="settings" title="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+
+      <div class="header-right">
+        <button id="cmd-open-btn" class="icon-btn" title="Command Line (Esc or Cmd+Shift+P)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="4 17 10 11 4 5" />
+            <line x1="12" y1="19" x2="20" y2="19" />
+          </svg>
+        </button>
+        <button class="icon-btn profile-pill" data-nav="profile" title="Local Profile & Stats">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+            <circle cx="12" cy="7" r="4" />
+          </svg>
+          <span id="header-profile-name">local typist</span>
+          <span id="header-pb-badge" class="pb-badge hidden">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main id="main-content">
+      <!-- PAGE: TYPING TEST -->
+      <section id="page-test" class="page active">
+        <!-- Test Configuration Bar -->
+        <div id="test-config-wrapper">
+          <div class="test-config" id="test-config-bar">
+            <div class="config-group" id="cfg-modifiers">
+              <button class="config-btn" id="btn-punctuation" title="Toggle punctuation">
+                <span>@</span> punctuation
+              </button>
+              <button class="config-btn" id="btn-numbers" title="Toggle numbers">
+                <span>#</span> numbers
+              </button>
+            </div>
+
+            <div class="config-divider" id="div-modifiers"></div>
+
+            <div class="config-group" id="cfg-modes">
+              <button class="config-btn active" data-mode="time">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+                time
+              </button>
+              <button class="config-btn" data-mode="words">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+                words
+              </button>
+              <button class="config-btn" data-mode="quote">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z"/></svg>
+                quote
+              </button>
+              <button class="config-btn" data-mode="zen">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 1 0 9 9 9 9 0 0 0-9-9z"/><path d="M12 8v8M8 12h8"/></svg>
+                zen
+              </button>
+              <button class="config-btn" data-mode="custom">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                custom
+              </button>
+            </div>
+
+            <div class="config-divider" id="div-submodes"></div>
+
+            <!-- Time options -->
+            <div class="config-group" id="cfg-time-opts">
+              <button class="config-btn" data-time="15">15</button>
+              <button class="config-btn active" data-time="30">30</button>
+              <button class="config-btn" data-time="60">60</button>
+              <button class="config-btn" data-time="120">120</button>
+              <button class="config-btn" id="btn-custom-time" title="Custom time">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </button>
+            </div>
+
+            <!-- Word count options -->
+            <div class="config-group hidden" id="cfg-words-opts">
+              <button class="config-btn" data-words="10">10</button>
+              <button class="config-btn active" data-words="25">25</button>
+              <button class="config-btn" data-words="50">50</button>
+              <button class="config-btn" data-words="100">100</button>
+              <button class="config-btn" id="btn-custom-words" title="Custom word count">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              </button>
+            </div>
+
+            <!-- Quote length options -->
+            <div class="config-group hidden" id="cfg-quote-opts">
+              <button class="config-btn active" data-quote="all">all</button>
+              <button class="config-btn" data-quote="short">short</button>
+              <button class="config-btn" data-quote="medium">medium</button>
+              <button class="config-btn" data-quote="long">long</button>
+              <button class="config-btn" data-quote="thicc">thicc</button>
+            </div>
+
+            <!-- Custom text button -->
+            <div class="config-group hidden" id="cfg-custom-opts">
+              <button class="config-btn active" id="btn-edit-custom-text">change</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Typing Stage -->
+        <div id="typing-stage">
+          <div id="language-bar">
+            <button id="language-btn" class="lang-btn" title="Change language">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span id="language-label">english</span>
+            </button>
+            <button id="funbox-indicator" class="funbox-pill hidden" title="Click to change funbox"></button>
+            <span id="average-indicator" class="lang-btn hidden" style="cursor: default;"></span>
+          </div>
+
+          <div id="caps-lock-warning" class="caps-warning hidden">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            Caps Lock
+          </div>
+
+          <div id="live-stats-bar">
+            <span id="live-progress" class="live-stat"></span>
+            <span id="live-speed" class="live-stat hidden"></span>
+            <span id="live-acc" class="live-stat hidden"></span>
+            <span id="live-burst" class="live-stat hidden"></span>
+          </div>
+
+          <div id="words-container" tabindex="0">
+            <div id="words-wrapper">
+              <div id="caret" class="style-default blink"></div>
+              <div id="pace-caret" class="style-default hidden"></div>
+              <div id="words"></div>
+            </div>
+
+            <div id="out-of-focus-overlay" class="hidden">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/></svg>
+              <span>Click here or press any key to focus</span>
+            </div>
+          </div>
+
+          <div id="quote-source-live" class="hidden"></div>
+
+          <!-- On-Screen Live Keymap -->
+          <div id="keymap-container" class="hidden"></div>
+
+          <!-- Restart Button -->
+          <div class="test-bottom-actions">
+            <button id="restart-test-btn" class="icon-btn restart-btn" title="Restart Test (Tab + Enter)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 4 23 10 17 10" />
+                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+              </svg>
+            </button>
+            <button id="zen-finish-btn" class="pill-btn hidden" title="Finish Zen Session (Shift + Enter)">finish zen (shift + enter)</button>
+          </div>
+        </div>
+
+        <!-- Results Screen (Replaces typing stage on test completion) -->
+        <div id="result-screen" class="hidden">
+          <div class="result-top">
+            <div class="result-primary-stats">
+              <div class="stat-big">
+                <span class="label">
+                  <span id="res-speed-unit">wpm</span>
+                  <span id="res-pb-badge" class="pb-crown hidden">★ PB</span>
+                </span>
+                <span id="res-wpm" class="value">0</span>
+              </div>
+              <div class="stat-big">
+                <span class="label">acc</span>
+                <span id="res-acc" class="value">0%</span>
+              </div>
+            </div>
+
+            <div class="result-chart-card">
+              <svg id="result-chart-svg"></svg>
+              <div id="chart-tooltip" class="chart-tooltip"></div>
+            </div>
+          </div>
+
+          <div class="result-secondary-stats">
+            <div class="stat-small">
+              <span class="label">test type</span>
+              <span id="res-type" class="value" style="font-size: 1.15rem;">time 30</span>
+              <span id="res-type-sub" class="sub-value">english</span>
+            </div>
+            <div class="stat-small" id="res-other-wrap">
+              <span class="label">other</span>
+              <span id="res-other" class="value" style="font-size: 1.15rem;">-</span>
+              <span id="res-other-sub" class="sub-value"></span>
+            </div>
+            <div class="stat-small">
+              <span class="label">raw</span>
+              <span id="res-raw" class="value">0</span>
+            </div>
+            <div class="stat-small">
+              <span class="label">characters</span>
+              <span id="res-chars" class="value" title="correct / incorrect / extra / missed">0/0/0/0</span>
+              <span class="sub-value">cor / inc / ext / mis</span>
+            </div>
+            <div class="stat-small">
+              <span class="label">consistency</span>
+              <span id="res-consistency" class="value">0%</span>
+            </div>
+            <div class="stat-small">
+              <span class="label">time</span>
+              <span id="res-time" class="value">30s</span>
+              <span id="res-time-sub" class="sub-value"></span>
+            </div>
+          </div>
+
+          <div class="result-actions">
+            <button id="res-next-btn" class="icon-btn result-action-btn" title="Next test">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button id="res-repeat-btn" class="icon-btn result-action-btn" title="Repeat test">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            </button>
+            <button id="res-practice-btn" class="icon-btn result-action-btn" title="Practice missed words">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </button>
+            <button id="res-history-toggle-btn" class="icon-btn result-action-btn" title="Toggle words history">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+            </button>
+            <button id="res-copy-btn" class="icon-btn result-action-btn" title="Copy result summary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+
+          <div id="words-history-panel" class="hidden">
+            <div class="history-panel-title">
+              <span>input history</span>
+              <span id="history-word-count"></span>
+            </div>
+            <div id="history-words-list" class="history-words-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: SETTINGS -->
+      <section id="page-settings" class="page">
+        <div class="settings-topbar">
+          <div class="settings-nav-pills" id="settings-jump-pills">
+            <button class="pill-btn" data-jump="sec-behavior">behavior</button>
+            <button class="pill-btn" data-jump="sec-input">input</button>
+            <button class="pill-btn" data-jump="sec-sound">sound</button>
+            <button class="pill-btn" data-jump="sec-caret">caret</button>
+            <button class="pill-btn" data-jump="sec-appearance">appearance</button>
+            <button class="pill-btn" data-jump="sec-theme">theme</button>
+            <button class="pill-btn" data-jump="sec-hide">hide elements</button>
+            <button class="pill-btn" data-jump="sec-danger">danger zone</button>
+          </div>
+          <input type="text" id="settings-search" class="settings-search" placeholder="search settings..." />
+        </div>
+        <div id="settings-root"></div>
+      </section>
+
+      <!-- PAGE: PROFILE / STATS -->
+      <section id="page-profile" class="page">
+        <div id="profile-root"></div>
+      </section>
+
+      <!-- PAGE: LEADERBOARD -->
+      <section id="page-leaderboard" class="page">
+        <div id="leaderboard-root"></div>
+      </section>
+
+      <!-- PAGE: ABOUT -->
+      <section id="page-about" class="page">
+        <div class="card about-section">
+          <h3>about monktyping</h3>
+          <p>
+            Monktyping is a minimalist, offline-first, native-ready typing experience built to mirror the precision, aesthetics, and customizability of modern speed-typing platforms — running locally on macOS with zero latency and ready for multiplatform Apple &amp; cross-platform builds.
+          </p>
+        </div>
+        <div class="about-grid">
+          <div class="card about-section">
+            <h3>metrics &amp; formulas</h3>
+            <ul>
+              <li><strong>wpm</strong> — total characters in correctly typed words (including spaces), divided by 5 and normalized to 60 seconds.</li>
+              <li><strong>raw</strong> — same calculation including incorrect and uncorrected characters.</li>
+              <li><strong>acc</strong> — percentage of correctly pressed keys out of all keypresses.</li>
+              <li><strong>consistency</strong> — rhythm stability computed from the coefficient of variation of per-second raw WPM (closer to 100% means steadier cadence).</li>
+            </ul>
+          </div>
+          <div class="card about-section">
+            <h3>keyboard shortcuts</h3>
+            <ul>
+              <li><kbd>tab</kbd> + <kbd>enter</kbd> — restart test immediately (configurable in Quick Restart).</li>
+              <li><kbd>esc</kbd> or <kbd>cmd</kbd>+<kbd>shift</kbd>+<kbd>p</kbd> — open Command Line palette for instant themes, modes &amp; settings.</li>
+              <li><kbd>option</kbd> + <kbd>backspace</kbd> — delete entire current word.</li>
+              <li><kbd>shift</kbd> + <kbd>enter</kbd> — finish session when in Zen mode.</li>
+            </ul>
+          </div>
+          <div class="card about-section">
+            <h3>local &amp; native storage</h3>
+            <p>
+              All themes, custom configurations, personal bests, and test history are saved locally on your Mac inside Application Support and localStorage. Use <strong>Settings → Danger Zone</strong> anytime to export or restore a JSON backup.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer id="footer">
+      <div class="key-tips" id="footer-key-tips">
+        <div class="key-tip-line">
+          <kbd id="tip-restart-key">tab</kbd> + <kbd>enter</kbd> - restart test
+        </div>
+        <div class="key-tip-line">
+          <kbd>esc</kbd> or <kbd>cmd</kbd> + <kbd>shift</kbd> + <kbd>p</kbd> - command line
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-links">
+          <button class="footer-btn" data-nav="about">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            about
+          </button>
+          <button class="footer-btn" data-nav="settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33"/></svg>
+            settings
+          </button>
+          <button class="footer-btn" id="footer-export-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            backup
+          </button>
+          <button class="footer-btn" id="footer-cmd-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+            command line
+          </button>
+        </div>
+
+        <div class="footer-right">
+          <button class="footer-btn" id="footer-theme-btn" title="Change theme">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+            <span id="footer-theme-name">serika dark</span>
+          </button>
+          <span id="footer-version" class="footer-btn" style="cursor: default;">v1.0.0 local</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== COMMAND LINE MODAL ==================== -->
+  <div id="cmd-modal" class="modal-backdrop hidden">
+    <div class="modal-box" role="dialog" aria-label="Command Line">
+      <div class="cmd-input-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="cmd-input" type="text" placeholder="Type to search commands, themes, languages..." autocomplete="off" />
+      </div>
+      <div id="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM TEXT / VALUE DIALOG ==================== -->
+  <div id="custom-modal" class="modal-backdrop hidden">
+    <div class="dialog-box" role="dialog" aria-label="Custom Configuration">
+      <h3 id="custom-modal-title">Custom text</h3>
+      <div id="custom-modal-body"></div>
+      <div class="dialog-actions">
+        <button id="custom-modal-cancel" class="pill-btn">cancel</button>
+        <button id="custom-modal-ok" class="pill-btn active">ok</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden File Input for JSON Import -->
+  <input id="import-file-input" type="file" accept=".json" class="hidden" />
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

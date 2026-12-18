@@ -1,0 +1,10 @@
+{
+  "name": "monktyping",
+  "version": "1.0.0",
+  "description": "Offline-first native macOS & multiplatform typing test inspired by Monkeytype",
+  "scripts": {
+    "build:macos": "./build-macos.sh",
+    "serve:web": "python3 -m http.server 8080 --directory web"
+  },
+  "keywords": ["typing", "monkeytype", "macos", "swift", "capacitor", "ionic", "multiplatform"]
+}
